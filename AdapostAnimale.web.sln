@@ -5,7 +5,7 @@ VisualStudioVersion = 17.14.36623.8
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdapostAnimale.web", "AdapostAnimale.web.csproj", "{CD62D261-EC1F-43BC-84BF-3E53D2DF47E8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapost.Mobile", "..\Proiect-Maui-main\Adapost.Mobile\Adapost.Mobile.csproj", "{7829391F-7131-52E3-7B03-A6E3234B8CA5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapost.Mobile", "Proiect-Maui-main\Adapost.Mobile\Adapost.Mobile.csproj", "{72B60AE3-9301-D330-6C69-20948694C4E3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,12 +17,12 @@ Global
 		{CD62D261-EC1F-43BC-84BF-3E53D2DF47E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CD62D261-EC1F-43BC-84BF-3E53D2DF47E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CD62D261-EC1F-43BC-84BF-3E53D2DF47E8}.Release|Any CPU.Build.0 = Release|Any CPU
-		{7829391F-7131-52E3-7B03-A6E3234B8CA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7829391F-7131-52E3-7B03-A6E3234B8CA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7829391F-7131-52E3-7B03-A6E3234B8CA5}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{7829391F-7131-52E3-7B03-A6E3234B8CA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7829391F-7131-52E3-7B03-A6E3234B8CA5}.Release|Any CPU.Build.0 = Release|Any CPU
-		{7829391F-7131-52E3-7B03-A6E3234B8CA5}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{72B60AE3-9301-D330-6C69-20948694C4E3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72B60AE3-9301-D330-6C69-20948694C4E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72B60AE3-9301-D330-6C69-20948694C4E3}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{72B60AE3-9301-D330-6C69-20948694C4E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72B60AE3-9301-D330-6C69-20948694C4E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{72B60AE3-9301-D330-6C69-20948694C4E3}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

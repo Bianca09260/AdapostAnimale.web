@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Adapost.Mobile.MainPage"
+             Title="Adăpost Animale">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <Label Text="Adaugă Animal" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+
+            <Entry x:Name="NumeEntry" Placeholder="Nume Animal" />
+
+            <Picker x:Name="RasaPicker" Title="Alege Rasa">
+                <Picker.Items>
+                    <x:String>Caine - Labrador</x:String>
+                    <x:String>Caine - Maidanez</x:String>
+                    <x:String>Pisica - Siameza</x:String>
+                    <x:String>Hamster</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Entry x:Name="AdresaEntry" Placeholder="Adresa Adăpostului" />
+
+            <Button Text="Salvează în Baza de Date" Clicked="OnSaveClicked" BackgroundColor="#512BD4" TextColor="White"/>
+
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,10"/>
+
+            <Label Text="Lista Animale (Click pt Harta)" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+
+            <ListView x:Name="listView" HeightRequest="300" ItemSelected="OnItemSelected">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextCell Text="{Binding Nume}" Detail="{Binding Rasa}" TextColor="Black"/>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <Button Text="Șterge Selectat" Clicked="OnDeleteClicked" BackgroundColor="Red" TextColor="White"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

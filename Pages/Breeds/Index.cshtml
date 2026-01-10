@@ -1,0 +1,36 @@
+﻿@page
+@model AdapostAnimale.web.Pages.Breeds.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Rasele pentru fiecare categorie de animal</h1>
+
+<p>
+    <a asp-page="Create">Adaugă o nouă rasă</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Breed[0].BreedName)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Breed) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.BreedName)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,74 @@
+﻿@page
+@model AdapostAnimale.web.Pages.Animals.IndexModel
+
+@{
+    ViewData["Title"] = "Animale disponibile";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Animale Disponibile</h1>
+</div>
+
+<p>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="Create" class="btn btn-primary btn-sm">
+            <i class="fa fa-plus"></i> Adaugă Animal Nou
+        </a>
+    }
+
+    <a asp-page="/Adoptions/Create" class="btn btn-primary btn-sm ms-2">
+        <i class="fa fa-heart"></i> Fă o adopție!
+    </a>
+</p>
+
+<table class="table table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Animal[0].Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Animal[0].Age)</th>
+            <th>@Html.DisplayNameFor(model => model.Animal[0].RescueDate)</th>
+            <th>@Html.DisplayNameFor(model => model.Animal[0].Breed)</th>
+            <th>@Html.DisplayNameFor(model => model.Animal[0].Category)</th>
+            <th class="text-center">Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Animal)
+        {
+            <tr>
+                <td style="font-weight:bold; font-size: 1.1em;">
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Age) ani
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.RescueDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Breed.BreedName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Category.CategoryName)
+                </td>
+                <td class="text-center">
+                    <div class="btn-group" role="group">
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-warning btn-sm text-white">Edit</a>
+                        }
+
+                        <a asp-page="./Details" asp-route-id="@item.ID" class="btn btn-info btn-sm text-white">Details</a>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-page="./Delete" asp-route-id="@item.ID" class="btn btn-danger btn-sm">Delete</a>
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

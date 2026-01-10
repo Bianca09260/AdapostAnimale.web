@@ -1,0 +1,1 @@
+﻿INSERT INTO AspNetUserRoles (UserId, RoleId) VALUES ('b0188ecb-8f46-40d2-9abd-82bfe4310720', '1');

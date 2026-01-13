@@ -4,7 +4,69 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mb-5">
+    <h1 class="display-4">Bine ați venit la Adăpostul de Animale!</h1>
+    <p>Găsește-ți prietenul pe viață alături de noi.</p>
 </div>
+
+<hr />
+
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            <h3> Istoricul Tău de Adopții (@User.Identity.Name)</h3>
+        </div>
+        <div class="card-body">
+            @if (Model.Adoptions != null && Model.Adoptions.Any())
+            {
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Animal Adoptat</th>
+                            <th>Data Adopției</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Adoptions)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@(item.Animal != null ? item.Animal.Name : "Animal Șters")</strong>
+                                </td>
+                                <td>
+                                    @item.AdoptionDate.ToString("dd/MM/yyyy")
+                                </td>
+                                <td>
+                                    <span class="text-dark">Adopție Reușită</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">
+                    <h5>Nu ai nicio adopție înregistrată momentan.</h5>
+                    <p>Vizitează pagina de <a asp-page="/Animals/Index">Animale</a> pentru a găsi un prieten!</p>
+                </div>
+            }
+        </div>
+        <p class="mt-4">
+            <a asp-page="/Adoptions/Create" class="btn btn-primary px-2">
+                Fă o adopție acum!
+            </a>
+        </p>
+    </div>
+}
+else
+{
+    <div class="text-center mt-4">
+        <h4>Vrei să vezi istoricul tău?</h4>
+        <p>Autentifică-te pentru a vedea animalele pe care le-ai adoptat.</p>
+        <a class="btn btn-primary" href="/Identity/Account/Login">Logare</a>
+        <a class="btn btn-outline-secondary" href="/Identity/Account/Register">Înregistrare</a>
+    </div>
+}

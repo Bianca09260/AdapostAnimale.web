@@ -1,0 +1,110 @@
+﻿@page
+@model AdapostAnimale.web.Pages.Adoptions.CreateModel
+
+@{
+    ViewData["Title"] = "Adopție";
+}
+
+<h1>Fă o adopție!</h1>
+<hr />
+<div class="row">
+    <div class="col-md-5">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label class="control-label font-weight-bold">Alege Categoria</label>
+                <select id="ddlCategory" class="form-control" asp-items="Model.CategoryList">
+                    <option value="">-- Selectează Categoria --</option>
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label font-weight-bold">Alege Rasa</label>
+                <select id="ddlBreed" class="form-control" disabled>
+                    <option value="">-- Aștept Categoria... --</option>
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Adoption.AnimalID" class="control-label font-weight-bold">Alege Animalul</label>
+                <select id="ddlAnimal" asp-for="Adoption.AnimalID" class="form-control" disabled>
+                    <option value="">-- Aștept Rasa... --</option>
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Adoption.AdoptionDate" class="control-label font-weight-bold"></label>
+                <input asp-for="Adoption.AdoptionDate" class="form-control" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="Adoption.AdoptionDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Adoptă acum" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="/Animals/Index">Înapoi la listă</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        
+        document.getElementById("ddlCategory").addEventListener("change", function () {
+            var categoryId = this.value;
+            var breedSelect = document.getElementById("ddlBreed");
+            var animalSelect = document.getElementById("ddlAnimal");
+
+            breedSelect.innerHTML = '<option value="">Se încarcă...</option>';
+            breedSelect.disabled = true;
+            animalSelect.innerHTML = '<option value="">Aștept Rasa...</option>';
+            animalSelect.disabled = true;
+
+            if (categoryId) {
+                fetch(`?handler=Breeds&categoryId=${categoryId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        breedSelect.innerHTML = '<option value="">-- Selectează Rasa --</option>';
+                        data.forEach(item => {
+                            var opt = document.createElement("option");
+                            opt.value = item.id;
+                            opt.text = item.name;
+                            breedSelect.appendChild(opt);
+                        });
+                        breedSelect.disabled = false;
+                    });
+            }
+        });
+
+        document.getElementById("ddlBreed").addEventListener("change", function () {
+            var breedId = this.value;
+            var categoryId = document.getElementById("ddlCategory").value;
+            var animalSelect = document.getElementById("ddlAnimal");
+
+            animalSelect.innerHTML = '<option value="">Se încarcă...</option>';
+            animalSelect.disabled = true;
+
+            if (breedId) {
+                fetch(`?handler=Animals&categoryId=${categoryId}&breedId=${breedId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        animalSelect.innerHTML = '<option value="">-- Selectează Animalul --</option>';
+                        data.forEach(item => {
+                            var opt = document.createElement("option");
+                            opt.value = item.id;
+                            opt.text = item.name;
+                            animalSelect.appendChild(opt);
+                        });
+                        animalSelect.disabled = false;
+                    });
+            }
+        });
+    </script>
+}
